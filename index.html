@@ -11,230 +11,296 @@
 <meta property="og:image" content="https://clc-depot.github.io/cv/assets/banniere.jpg">
 <meta name="theme-color" content="#0d1427">
 <style>
-/* Couleurs prélevées sur la bannière. Le cyan est réservé aux titres de section, aux repères et aux liens. */
+/* Couleurs prélevées sur la bannière. L'orange suit l'exploitation, le cyan suit le SIG et les données. */
 :root {
   color-scheme: dark;
-  --fond: #0d1427; --pastille: #162a42; --trait: #2f5673;
+  --fond: #0d1427; --relief: #162a42; --trait: #2f5673;
   --texte: #d5dfea; --doux: #a3b5c7; --titre: #fff;
-  --cyan: #56ccf2; --orange: #f8a464;
-  --col: 218px; --ecart: 28px;
+  --sig: #56ccf2; --exp: #f8a464;
+  --rail: 56px;
 }
-* { box-sizing: border-box; }
+*, *::before { box-sizing: border-box; }
 html { scrollbar-color: var(--trait) var(--fond); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-body { margin: 0; background: var(--fond); color: var(--texte); font: 1.0625rem/1.65 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
-::selection { background: var(--cyan); color: var(--fond); }
-a { color: var(--cyan); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-a:hover { color: var(--titre); text-decoration-thickness: 2px; }
-a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 4px; border-radius: 2px; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 1.0625rem/1.6 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+::selection { background: var(--sig); color: var(--fond); }
+:focus-visible { outline: 2px solid var(--titre); outline-offset: 3px; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { color: var(--titre); text-wrap: balance; }
 
 /* Le bas de la bannière se fond dans la page */
 .banniere { max-width: 1584px; margin: 0 auto; overflow: hidden; -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
 .banniere img { display: block; width: 100%; height: auto; }
-.page { max-width: 1020px; margin: 0 auto; padding: 0 24px 96px; }
+
+.page { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 0 72px; max-width: 1240px; margin: 0 auto; padding: 24px 32px 0; }
 
 /* La bannière porte déjà le nom : le titre texte ne s'affiche que sur petit écran et à l'impression */
 .identite { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-h1 { margin: 0; color: var(--titre); font-size: 2.1rem; line-height: 1.12; letter-spacing: -.01em; text-transform: uppercase; text-wrap: balance; }
-.metier { margin: 8px 0 0; color: var(--titre); font-weight: 600; line-height: 1.4; }
-.contact { display: flex; flex-wrap: wrap; gap: 4px 32px; margin: 16px 0 0; padding: 0; list-style: none; }
-.contact a { display: inline-block; padding: 8px 0; }
-.contact li { padding: 8px 0; }
-.contact li:has(a) { padding: 0; }
+h1 { font-size: 2.1rem; line-height: 1.12; letter-spacing: -.01em; text-transform: uppercase; }
+.metier { margin-top: 8px; color: var(--titre); font-weight: 600; line-height: 1.4; }
 
-h2 { margin: 72px 0 28px; color: var(--cyan); font-size: 1.35rem; line-height: 1.3; text-transform: uppercase; text-wrap: balance; }
-.experience h2 { margin-top: 40px; }
-.ico { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: var(--cyan); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-h2, .competences dt { display: flex; align-items: center; gap: 10px; }
+.bouton { display: inline-block; padding: 11px 20px; border-radius: 8px; background: var(--titre); color: var(--fond); font-weight: 600; line-height: 1.4; text-decoration: none; transition: background-color .2s; }
+.bouton:hover { background: var(--sig); }
+.lieu-vie { margin-bottom: 14px; }
 
-/* Parcours : points reliés, comme le schéma de la bannière */
-.poste { position: relative; display: grid; grid-template-columns: calc(var(--col) - 30px) minmax(0, 1fr); gap: 2px var(--ecart); padding: 0 0 36px 30px; }
-.poste::before { content: ""; position: absolute; left: 5px; top: 14px; bottom: -14px; width: 1px; background: var(--trait); }
-.poste:last-child::before { display: none; }
-.poste::after { content: ""; position: absolute; left: 0; top: 9px; width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); }
-.poste:last-child { padding-bottom: 0; }
-.dates { color: var(--doux); font-variant-numeric: tabular-nums; }
-h3 { margin: 0; color: var(--titre); font-size: 1.125rem; line-height: 1.5; text-wrap: balance; }
-.lieu { margin: 0; color: var(--doux); }
-.missions { display: grid; gap: 14px 36px; margin: 16px 0 0; padding: 0; list-style: none; }
-.missions li { max-width: 68ch; text-wrap: pretty; }
-.missions strong { display: block; color: var(--titre); font-weight: 600; line-height: 1.45; }
+h2 { display: flex; align-items: center; gap: 12px; font-size: 1.5rem; line-height: 1.25; }
+.ico { flex: none; width: 1.2em; height: 1.2em; fill: none; stroke: var(--c, currentColor); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Le poste actuel passe devant les autres */
-.actuel { padding-bottom: 52px; }
-.actuel::after { top: 14px; background: var(--orange); }
-.actuel::before { top: 20px; }
-.actuel .dates { padding-top: 5px; color: var(--orange); }
-.actuel h3 { font-size: 1.6rem; line-height: 1.3; }
-.actuel .lieu { color: var(--texte); }
-.actuel .missions { gap: 22px 36px; margin-top: 22px; }
+.fiche h2 { margin: 36px 0 18px; font-size: 1.2rem; }
+.competences { display: grid; gap: 13px; }
+.competences div { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 0 12px; align-content: start; font-size: 1rem; line-height: 1.45; }
+.competences .ico { width: 20px; height: 20px; margin-top: 2px; }
+.competences dt { display: contents; color: var(--titre); font-weight: 600; }
+.competences dd { grid-column: 2; }
+[data-spe="exp"] { --c: var(--exp); }
+[data-spe="sig"] { --c: var(--sig); }
 
-.competences { display: grid; gap: 16px; margin: 0; }
-.competences div { display: grid; grid-template-columns: var(--col) minmax(0, 1fr); gap: 8px var(--ecart); }
-.competences dt { min-height: 2rem; align-self: start; color: var(--titre); font-weight: 600; line-height: 1.35; }
-.competences dd { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px; margin: 0; }
-.competences span { padding: 2px 13px; border: 1px solid var(--trait); border-radius: 99px; background: var(--pastille); font-size: 1rem; }
+/* Choix de la spécialité à suivre */
+.tete { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; margin-bottom: 36px; }
+.suivre { display: flex; border: 1px solid var(--trait); border-radius: 8px; overflow: hidden; }
+.suivre[hidden] { display: none; }
+.suivre button { display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px; border: 0; background: none; color: var(--texte); font: inherit; font-size: 1rem; cursor: pointer; transition: background-color .2s; }
+.suivre button + button { border-left: 1px solid var(--trait); }
+.suivre button:hover { background: var(--relief); }
+.suivre button[aria-pressed="true"] { background: var(--relief); color: var(--titre); font-weight: 600; }
+.suivre button:focus-visible { outline-offset: -4px; }
+.point { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+.p-exp { --c: var(--exp); } .p-sig { --c: var(--sig); }
 
-@media (min-width: 860px) {
-  .missions { grid-template-columns: 1fr 1fr; }
+/* Parcours : deux lignes qui montent jusqu'au poste actuel, comme les branches du schéma de la bannière */
+.poste { position: relative; padding: 0 0 44px var(--rail); }
+.poste h3 { font-size: 1.2rem; line-height: 1.4; }
+.poste header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; align-items: baseline; }
+.lieu { grid-column: 1; }
+.dates { grid-area: 1 / 2; color: var(--doux); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.poste:not(.actuel) .lieu { color: var(--doux); }
+.actuel { padding-bottom: 60px; }
+.actuel h3 { font-size: 2rem; line-height: 1.2; letter-spacing: -.01em; }
+.actuel .dates { color: var(--titre); font-weight: 600; }
+
+.l1, .l2 { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--c); transition: opacity .25s; }
+.l1 { left: 5px; --c: var(--exp); }
+.l2 { left: 29px; --c: var(--sig); }
+.actuel .l1, .actuel .l2 { top: 20px; }
+.noeud::before { content: ""; position: absolute; left: -7px; top: 5px; width: 17px; height: 17px; border: 3px solid var(--c); border-radius: 50%; background: var(--fond); }
+.actuel .noeud::before { top: -8px; background: var(--c); }
+.l1.tronc { --c: var(--trait); }
+/* La ligne SIG et données naît chez G2C, à partir de la ligne exploitation */
+.naissance { left: 6px; width: 26px; bottom: 14px; background: none; border: solid var(--c); border-width: 0 3px 3px 0; border-bottom-right-radius: 22px; }
+.naissance.noeud::before { left: auto; right: -10px; }
+.fin { bottom: auto; height: 10px; }
+
+.missions { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; margin-top: 18px; }
+.actuel .missions { gap: 28px 40px; margin-top: 28px; }
+.missions li { max-width: 62ch; text-wrap: pretty; transition: opacity .25s; }
+.missions strong { display: flex; align-items: flex-start; gap: 6px; color: var(--titre); font-weight: 600; line-height: 1.45; }
+.missions strong .point:last-of-type { margin-right: 4px; }
+.missions .point { width: 9px; height: 9px; margin-top: .5em; }
+.competences div { transition: opacity .25s; }
+
+/* La spécialité non suivie s'efface sans disparaître */
+[data-suivi="exp"] [data-spe]:not([data-spe~="exp"]), [data-suivi="sig"] [data-spe]:not([data-spe~="sig"]) { opacity: .42; }
+[data-suivi="exp"] .l2, [data-suivi="sig"] .l1:not(.tronc) { opacity: .25; }
+
+.formation { margin-top: 28px; }
+.formation h2 { margin-bottom: 24px; }
+.formation li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 24px; align-items: baseline; padding-left: var(--rail); }
+.formation li + li { margin-top: 22px; }
+.formation h3 { font-size: 1.125rem; line-height: 1.4; }
+.formation .lieu { color: var(--doux); }
+
+/* Fin de page : le relief de la bannière revient */
+.fin-page { position: relative; margin-top: 88px; overflow: hidden; }
+.fin-page svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: var(--trait); opacity: .55; -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+.fin-page div { position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; max-width: 1240px; margin: 0 auto; padding: 88px 32px 96px; }
+.fin-page p { color: var(--titre); font-size: 1.5rem; font-weight: 600; line-height: 1.3; }
+
+@media (min-width: 1000px) and (min-height: 780px) {
+  .fiche { position: sticky; top: 28px; align-self: start; }
+}
+@media (max-width: 1199px) {
+  .page { gap: 0 48px; grid-template-columns: 260px minmax(0, 1fr); }
+  .missions { grid-template-columns: 1fr; }
+}
+@media (max-width: 999px) {
+  .page { grid-template-columns: minmax(0, 1fr); }
+  .competences { grid-template-columns: 1fr 1fr; gap: 16px 32px; }
+  .parcours { margin-top: 60px; }
 }
 @media (max-width: 760px) {
   /* Bannière recadrée sur l'illustration : son texte serait illisible, le titre prend le relais */
   .banniere { aspect-ratio: 2 / 1; }
   .banniere img { width: 270%; max-width: none; margin-top: -12%; }
-  .identite { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding-top: 12px; }
-  .contact { margin-top: 10px; }
-  h2 { margin: 56px 0 24px; font-size: 1.2rem; }
-  .experience h2 { margin-top: 36px; }
-  .poste, .competences div { grid-template-columns: minmax(0, 1fr); }
-  .actuel .dates { padding-top: 0; }
-  .actuel::after { top: 9px; }
-  .actuel::before { top: 14px; }
-  .actuel h3 { font-size: 1.4rem; }
-  .competences { gap: 22px; }
+  .page { padding: 12px 20px 0; }
+  .identite { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin-bottom: 12px; }
+  .fin-page div { padding: 72px 20px 72px; }
 }
+@media (max-width: 600px) {
+  :root { --rail: 46px; }
+  .l2 { left: 23px; } .naissance { left: 6px; width: 20px; }
+  .competences { grid-template-columns: 1fr; }
+  .poste header, .formation li { grid-template-columns: minmax(0, 1fr); }
+  .dates { grid-area: auto; }
+  .formation li { padding-left: 0; }
+  h2 { font-size: 1.3rem; }
+  .actuel h3 { font-size: 1.6rem; }
+  .actuel .l1, .actuel .l2 { top: 16px; }
+  .suivre { width: 100%; }
+  .suivre button { flex: auto; justify-content: center; padding: 0 9px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print {
-  :root { color-scheme: light; --fond: #fff; --pastille: #fff; --trait: #9ab; --texte: #222; --doux: #555; --titre: #000; --cyan: #0b5f80; --orange: #b85410; --col: 172px; --ecart: 16px; }
   @page { size: A4; margin: 10mm; }
+  :root { color-scheme: light; --fond: #fff; --relief: #fff; --trait: #9ab; --texte: #222; --doux: #555; --titre: #000; --sig: #0b6f96; --exp: #b85410; --rail: 42px; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   html { font-size: 9pt; }
   body { font-size: 1rem; line-height: 1.32; }
-  .banniere { display: none; }
-  .identite { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding: 0; }
-  .page { max-width: none; padding: 0; }
-  .contact { margin-top: 4px; }
-  .contact li, .contact a { padding: 0; }
-  h2, .experience h2 { margin: 10px 0 6px; font-size: 1.2rem; break-after: avoid; }
-  .poste, .actuel { grid-template-columns: calc(var(--col) - 30px) minmax(0, 1fr); padding-bottom: 6px; }
-  .poste::after, .actuel::after { top: 3px; }
-  .actuel .dates { padding-top: 0; }
-  .actuel h3 { font-size: 1.25rem; }
+  .banniere, .suivre, .fin-page { display: none; }
+  .identite { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0; }
+  .page { display: block; max-width: none; padding: 0; }
+  .lieu-vie { margin: 2px 0; }
+  .bouton { padding: 0; background: none; color: var(--sig); }
+  .bouton::after { content: " : linkedin.com/in/claude-chieruzzi-9824016"; }
+  h2, .fiche h2 { margin: 12px 0 7px; font-size: 1.25rem; break-after: avoid; }
+  .competences { grid-template-columns: 1fr 1fr; gap: 4px 24px; }
+  .competences div { line-height: 1.3; }
+  .parcours, .formation { margin-top: 0; }
+  .tete, .formation h2 { margin-bottom: 0; }
+  .tete h2 { margin-bottom: 9px; }
+  .poste, .actuel { padding-bottom: 11px; }
+  .poste h3, .formation h3 { font-size: 1.1rem; }
+  .actuel h3 { font-size: 1.35rem; }
+  .poste header, .formation li { grid-template-columns: minmax(0, 1fr) auto; }
+  .dates { grid-area: 1 / 2; }
+  .l1, .l2 { width: 2px; } .naissance { width: 25px; border-width: 0 2px 2px 0; }
+  .noeud::before { top: 3px; left: -4px; width: 10px; height: 10px; border-width: 2px; }
+  .actuel .l1, .actuel .l2 { top: 6px; }
+  .actuel .noeud::before { top: -3px; }
+  .naissance.noeud::before { right: -6px; }
   .missions, .actuel .missions { grid-template-columns: 1fr; gap: 1px; margin-top: 3px; }
   .missions li { max-width: none; break-inside: avoid; }
   .missions strong { display: inline; }
   .missions strong::after { content: "."; }
-  .competences { gap: 3px; }
-  .competences dt { min-height: 0; }
-  .competences div { grid-template-columns: var(--col) minmax(0, 1fr); break-inside: avoid; }
-  .competences span { padding: 0 8px; font-size: inherit; }
+  .missions .point { display: inline-block; width: 6px; height: 6px; margin: 0 3px 1px 0; }
+  .formation li { padding-left: 0; }
+  .formation li + li { margin-top: 5px; }
+  [data-spe], .l1, .l2 { opacity: 1 !important; }
 }
 </style>
 </head>
 <body>
 <div class="banniere"><img src="assets/banniere.jpg" width="1584" height="396" alt=""></div>
 
-<main class="page">
-  <header>
+<div class="page">
+  <aside class="fiche" aria-label="Contact et compétences">
     <div class="identite">
       <h1>Claude Chieruzzi</h1>
       <p class="metier">Technicien d'exploitation, SIG et données</p>
     </div>
-    <ul class="contact">
-      <li>Mimet (13105), France</li>
-      <li><a href="https://www.linkedin.com/in/claude-chieruzzi-9824016">Profil LinkedIn</a></li>
-    </ul>
-  </header>
+    <p class="lieu-vie">Mimet (13105), France</p>
+    <a class="bouton" href="https://www.linkedin.com/in/claude-chieruzzi-9824016">M'écrire sur LinkedIn</a>
 
-  <section class="experience">
-    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>Expérience professionnelle</h2>
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Compétences</h2>
+    <dl class="competences">
+      <div data-spe="exp"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Exploitation</dt><dd>Incidents N2/N3, mises en production, déploiement applicatif</dd></div>
+      <div data-spe="exp"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>Systèmes</dt><dd>Linux, Unix, Windows Server, SSH, Bash</dd></div>
+      <div data-spe="exp sig"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Bases de données</dt><dd>MySQL, PostgreSQL, Oracle, SQL Server</dd></div>
+      <div data-spe="sig"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>SIG</dt><dd>QGIS, ESRI ArcGIS (Server, ArcEditor)</dd></div>
+      <div data-spe="sig"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17M16 4l4 4-4 4M21 16H4M8 12l-4 4 4 4"/></svg>Migration de données</dt><dd>Talend Open Studio, FME</dd></div>
+      <div data-spe="exp"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16.5l9 5 9-5"/></svg>Virtualisation</dt><dd>VMware, Hyper-V, VirtualBox</dd></div>
+      <div data-spe="exp sig"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>Langages</dt><dd>SQL, Java, Python, PHP, HTML</dd></div>
+      <div data-spe="exp"><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Outils</dt><dd>GitLab, Jira, MediaWiki, Claude Code</dd></div>
+    </dl>
+  </aside>
 
-    <article class="poste actuel">
-      <div class="dates">Depuis août 2018</div>
-      <div>
-        <h3>Technicien d'exploitation</h3>
-        <p class="lieu">VirtualExpo, Marseille</p>
+  <main class="parcours">
+    <section>
+      <div class="tete">
+        <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>Expérience professionnelle</h2>
+        <div class="suivre" role="group" aria-label="Spécialité à mettre en avant" hidden>
+          <button type="button" data-vue="" aria-pressed="true">Tout</button>
+          <button type="button" data-vue="exp" aria-pressed="false"><span class="point p-exp"></span>Exploitation</button>
+          <button type="button" data-vue="sig" aria-pressed="false"><span class="point p-sig"></span>SIG et données</button>
+        </div>
+      </div>
+
+      <article class="poste actuel">
+        <i class="l1 noeud"></i><i class="l2 noeud"></i>
+        <header><h3>Technicien d'exploitation</h3><p class="lieu">VirtualExpo, Marseille</p><p class="dates">Depuis août 2018</p></header>
         <ul class="missions">
-          <li><strong>Incidents N2/N3</strong> Diagnostic à partir des logs, de la base de données et du code source, puis résolution ou escalade argumentée aux équipes de développement.</li>
-          <li><strong>Mises en préproduction et en production</strong> Préparation des manifestes de livraison, exécution et suivi des scripts de déploiement sur serveurs Linux.</li>
-          <li><strong>Données et SQL</strong> Requêtes MySQL d'analyse et de contrôle, rédaction et exécution de scripts de correction.</li>
-          <li><strong>Exploitation Linux</strong> Interventions sur les serveurs (SSH, scripts shell) et suivi de la santé des applications.</li>
-          <li><strong>Coordination</strong> Interface entre le développement, le support client et l'infrastructure.</li>
-          <li><strong>Automatisation</strong> Utilisation quotidienne d'agents IA (Claude Code) pour accélérer et fiabiliser les tâches récurrentes.</li>
+          <li data-spe="exp"><strong><span class="point p-exp"></span>Incidents N2/N3</strong> Diagnostic à partir des logs, de la base de données et du code source, puis résolution ou escalade argumentée aux équipes de développement.</li>
+          <li data-spe="exp"><strong><span class="point p-exp"></span>Mises en préproduction et en production</strong> Préparation des manifestes de livraison, exécution et suivi des scripts de déploiement sur serveurs Linux.</li>
+          <li data-spe="sig"><strong><span class="point p-sig"></span>Données et SQL</strong> Requêtes MySQL d'analyse et de contrôle, rédaction et exécution de scripts de correction.</li>
+          <li data-spe="exp"><strong><span class="point p-exp"></span>Exploitation Linux</strong> Interventions sur les serveurs (SSH, scripts shell) et suivi de la santé des applications.</li>
+          <li data-spe="exp"><strong><span class="point p-exp"></span>Coordination</strong> Interface entre le développement, le support client et l'infrastructure.</li>
+          <li data-spe="exp"><strong><span class="point p-exp"></span>Automatisation</strong> Utilisation quotidienne d'agents IA (Claude Code) pour accélérer et fiabiliser les tâches récurrentes.</li>
         </ul>
-      </div>
-    </article>
+      </article>
 
-    <article class="poste">
-      <div class="dates">Mai – août 2018</div>
-      <div>
-        <h3>Technicien support</h3>
-        <p class="lieu">Daltys, Gardanne</p>
-      </div>
-    </article>
+      <article class="poste">
+        <i class="l1 noeud"></i><i class="l2"></i>
+        <header><h3>Technicien support</h3><p class="lieu">Daltys, Gardanne</p><p class="dates">Mai – août 2018</p></header>
+      </article>
 
-    <article class="poste">
-      <div class="dates">Août 2006 – avril 2018</div>
-      <div>
-        <h3>Responsable déploiement et technicien support SIG</h3>
-        <p class="lieu">G2C Informatique, Venelles</p>
+      <article class="poste">
+        <i class="l1 noeud"></i><i class="l2 naissance noeud"></i>
+        <header><h3>Responsable déploiement et technicien support SIG</h3><p class="lieu">G2C Informatique, Venelles</p><p class="dates">Août 2006 – avril 2018</p></header>
         <ul class="missions">
-          <li><strong>Déploiement</strong> Intégration et installation du logiciel SIG Cart@jour chez les clients, sur site et à distance.</li>
-          <li><strong>Migration de données</strong> Reprise des données clients avec Talend Open Studio et FME.</li>
-          <li><strong>Environnements</strong> Installation de bases SQL Server, Oracle et PostgreSQL, virtualisation, configuration des produits ESRI (ArcGIS Server, ArcEditor).</li>
-          <li><strong>Encadrement</strong> Responsabilité de l'équipe d'assistance aux utilisateurs.</li>
-          <li><strong>Relation client</strong> Analyse des besoins des collectivités et de la satisfaction des utilisateurs.</li>
+          <li data-spe="exp sig"><strong><span class="point p-exp"></span><span class="point p-sig"></span>Déploiement</strong> Intégration et installation du logiciel SIG Cart@jour chez les clients, sur site et à distance.</li>
+          <li data-spe="sig"><strong><span class="point p-sig"></span>Migration de données</strong> Reprise des données clients avec Talend Open Studio et FME.</li>
+          <li data-spe="exp sig"><strong><span class="point p-exp"></span><span class="point p-sig"></span>Environnements</strong> Installation de bases SQL Server, Oracle et PostgreSQL, virtualisation, configuration des produits ESRI (ArcGIS Server, ArcEditor).</li>
+          <li data-spe="exp"><strong><span class="point p-exp"></span>Encadrement</strong> Responsabilité de l'équipe d'assistance aux utilisateurs.</li>
+          <li data-spe="exp"><strong><span class="point p-exp"></span>Relation client</strong> Analyse des besoins des collectivités et de la satisfaction des utilisateurs.</li>
         </ul>
-      </div>
-    </article>
+      </article>
 
-    <article class="poste">
-      <div class="dates">2004 – 2006</div>
-      <div>
-        <h3>Technicien maintenance informatique et réseaux</h3>
-        <p class="lieu">Orange Multimédia, Aix-en-Provence</p>
-      </div>
-    </article>
+      <article class="poste">
+        <i class="l1 noeud"></i>
+        <header><h3>Technicien maintenance informatique et réseaux</h3><p class="lieu">Orange Multimédia, Aix-en-Provence</p><p class="dates">2004 – 2006</p></header>
+      </article>
 
-    <article class="poste">
-      <div class="dates">2002</div>
-      <div>
-        <h3>Enseignant en mathématiques, physique et électronique</h3>
-        <p class="lieu">Acadomia, Aix-en-Provence</p>
-      </div>
-    </article>
+      <article class="poste">
+        <i class="l1 tronc noeud"></i>
+        <header><h3>Enseignant en mathématiques, physique et électronique</h3><p class="lieu">Acadomia, Aix-en-Provence</p><p class="dates">2002</p></header>
+      </article>
 
-    <article class="poste">
-      <div class="dates">1999 et 2001</div>
-      <div>
-        <h3>Stages d'ingénieur et de développeur</h3>
-        <p class="lieu">CEA, Cadarache</p>
+      <article class="poste">
+        <i class="l1 tronc noeud fin"></i>
+        <header><h3>Stages d'ingénieur et de développeur</h3><p class="lieu">CEA, Cadarache</p><p class="dates">1999 et 2001</p></header>
         <ul class="missions">
           <li>Développement en Java d'une application de modélisation économique de réacteurs (2001).</li>
           <li>Mesures hyperfréquences sur un module d'antenne du tokamak Tore Supra (1999).</li>
         </ul>
-      </div>
-    </article>
-  </section>
+      </article>
+    </section>
 
-  <section class="competence">
-    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Compétences</h2>
-    <dl class="competences">
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Exploitation</dt><dd><span>Incidents N2/N3</span> <span>Mises en production</span> <span>Déploiement applicatif</span></dd></div>
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>Systèmes</dt><dd><span>Linux</span> <span>Unix</span> <span>Windows Server</span> <span>SSH</span> <span>Bash</span></dd></div>
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Bases de données</dt><dd><span>MySQL</span> <span>PostgreSQL</span> <span>Oracle</span> <span>SQL Server</span></dd></div>
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>SIG</dt><dd><span>QGIS</span> <span>ESRI ArcGIS (Server, ArcEditor)</span></dd></div>
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17M16 4l4 4-4 4M21 16H4M8 12l-4 4 4 4"/></svg>Migration de données</dt><dd><span>Talend Open Studio</span> <span>FME</span></dd></div>
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16.5l9 5 9-5"/></svg>Virtualisation</dt><dd><span>VMware</span> <span>Hyper-V</span> <span>VirtualBox</span></dd></div>
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>Langages</dt><dd><span>SQL</span> <span>Java</span> <span>Python</span> <span>PHP</span> <span>HTML</span></dd></div>
-      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Outils</dt><dd><span>GitLab</span> <span>Jira</span> <span>MediaWiki</span> <span>Claude Code</span></dd></div>
-    </dl>
-  </section>
+    <section class="formation">
+      <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c3.5 2.7 8.5 2.7 12 0v-5.5M22 9v6"/></svg>Formation</h2>
+      <ul>
+        <li><h3>DESS Compétences complémentaires en informatique</h3><p class="lieu">Université Aix-Marseille 3 Paul Cézanne, Aix-en-Provence</p><p class="dates">2000 – 2001</p></li>
+        <li><h3>Diplôme d'ingénieur en systèmes électroniques, option hyperfréquences</h3><p class="lieu">Polytech'Marseille</p><p class="dates">1996 – 1999</p></li>
+      </ul>
+    </section>
+  </main>
+</div>
 
-  <section class="formation">
-    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c3.5 2.7 8.5 2.7 12 0v-5.5M22 9v6"/></svg>Formation</h2>
-    <article class="poste">
-      <div class="dates">2000 – 2001</div>
-      <div>
-        <h3>DESS Compétences complémentaires en informatique</h3>
-        <p class="lieu">Université Aix-Marseille 3 Paul Cézanne, Aix-en-Provence</p>
-      </div>
-    </article>
-    <article class="poste">
-      <div class="dates">1996 – 1999</div>
-      <div>
-        <h3>Diplôme d'ingénieur en systèmes électroniques, option hyperfréquences</h3>
-        <p class="lieu">Polytech'Marseille</p>
-      </div>
-    </article>
-  </section>
-</main>
+<footer class="fin-page">
+  <svg viewBox="0 0 1600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M1179 213Q1179 215 1179 217Q1178 219 1177 221Q1176 224 1175 226Q1174 228 1172 230Q1171 232 1169 234Q1167 236 1164 238Q1161 239 1157 240Q1153 241 1149 241Q1145 241 1141 240Q1137 239 1133 238Q1130 237 1127 235Q1125 234 1122 234Q1120 233 1117 233Q1114 232 1111 232Q1108 232 1104 232Q1101 232 1097 231Q1094 230 1091 229Q1088 227 1085 226Q1082 224 1080 222Q1078 220 1077 217Q1075 215 1075 212Q1074 210 1075 207Q1076 205 1079 203Q1081 201 1085 199Q1089 198 1093 197Q1097 196 1102 196Q1106 196 1109 196Q1113 196 1116 195Q1119 195 1121 194Q1124 194 1127 193Q1130 192 1133 191Q1137 191 1140 191Q1144 191 1147 192Q1150 193 1153 194Q1155 195 1158 196Q1161 198 1163 199Q1166 200 1168 202Q1171 203 1173 205Q1175 207 1177 209Q1178 211 1179 213ZM1235 210Q1237 215 1236 220Q1236 225 1234 229Q1232 234 1230 239Q1227 243 1223 248Q1220 252 1215 256Q1210 261 1203 264Q1196 267 1188 269Q1180 271 1170 270Q1161 270 1153 267Q1144 265 1137 262Q1130 260 1124 257Q1119 255 1114 254Q1109 253 1103 253Q1097 252 1089 253Q1082 253 1074 252Q1065 252 1057 250Q1049 248 1043 245Q1036 242 1030 238Q1025 234 1021 230Q1017 225 1015 220Q1013 215 1012 210Q1012 204 1014 199Q1017 194 1022 190Q1027 185 1035 182Q1043 179 1052 177Q1061 176 1070 175Q1078 174 1086 174Q1093 173 1099 172Q1105 171 1111 169Q1117 167 1123 165Q1130 164 1137 163Q1145 162 1152 162Q1160 163 1166 165Q1173 167 1178 170Q1184 173 1189 175Q1194 178 1199 181Q1204 184 1209 187Q1215 190 1220 194Q1225 197 1229 202Q1233 206 1235 210ZM1292 208Q1296 215 1297 223Q1297 230 1294 238Q1292 245 1287 252Q1283 260 1277 266Q1271 273 1262 280Q1254 286 1243 290Q1232 295 1218 297Q1205 299 1190 298Q1176 296 1163 293Q1151 289 1140 285Q1130 281 1122 278Q1113 275 1105 274Q1097 272 1088 273Q1078 273 1066 274Q1054 275 1041 274Q1027 274 1015 271Q1002 268 992 263Q982 258 974 252Q967 245 962 238Q957 231 955 223Q952 215 952 207Q953 199 957 191Q960 184 969 177Q977 170 988 166Q1000 161 1013 158Q1026 155 1038 154Q1050 152 1061 151Q1071 149 1081 147Q1090 145 1099 142Q1109 139 1119 136Q1130 133 1142 133Q1153 132 1164 133Q1176 135 1185 138Q1195 142 1203 147Q1211 151 1218 156Q1225 161 1232 165Q1240 169 1248 174Q1257 178 1265 183Q1274 188 1281 194Q1288 201 1292 208ZM1352 205Q1359 215 1360 225Q1362 236 1358 246Q1355 257 1348 267Q1341 276 1332 286Q1322 295 1309 303Q1297 310 1281 316Q1265 321 1247 323Q1228 325 1209 323Q1190 321 1174 317Q1157 312 1143 307Q1130 301 1119 298Q1108 294 1097 294Q1086 293 1072 294Q1058 296 1041 297Q1024 299 1005 298Q987 297 970 293Q953 289 940 281Q927 274 918 265Q909 256 904 246Q899 236 897 225Q895 215 896 204Q897 194 902 184Q908 174 918 165Q928 156 942 150Q956 143 973 139Q989 134 1005 132Q1021 129 1035 126Q1048 124 1061 120Q1074 117 1087 113Q1101 109 1115 106Q1130 102 1146 102Q1161 101 1176 104Q1191 107 1204 113Q1216 119 1226 125Q1235 132 1244 138Q1253 145 1263 150Q1273 156 1285 161Q1298 166 1311 173Q1323 179 1335 187Q1346 195 1352 205ZM1416 202Q1426 215 1428 229Q1430 242 1425 255Q1420 269 1410 281Q1400 294 1386 305Q1372 316 1355 325Q1338 334 1317 340Q1296 346 1273 348Q1250 349 1227 347Q1203 344 1183 339Q1163 333 1146 327Q1130 322 1116 318Q1102 315 1087 315Q1073 316 1054 318Q1036 320 1014 322Q991 324 968 323Q944 321 923 315Q903 309 887 300Q872 290 863 278Q854 266 849 254Q845 241 844 228Q842 215 844 202Q845 189 851 177Q857 164 868 153Q880 142 896 133Q912 125 931 118Q950 112 969 108Q988 104 1006 100Q1024 96 1040 91Q1057 87 1074 82Q1092 77 1111 74Q1130 71 1150 72Q1170 72 1188 77Q1206 82 1220 90Q1235 97 1246 106Q1258 115 1269 122Q1279 130 1293 136Q1306 142 1322 148Q1339 154 1357 162Q1375 169 1391 180Q1407 190 1416 202ZM1485 200Q1497 215 1499 232Q1501 249 1493 265Q1486 281 1472 296Q1457 310 1439 323Q1420 335 1398 346Q1376 356 1350 362Q1325 368 1297 370Q1270 372 1243 369Q1216 366 1192 360Q1169 354 1149 349Q1130 343 1113 341Q1096 338 1077 339Q1059 341 1035 344Q1012 347 985 349Q957 351 929 349Q901 346 877 338Q853 330 836 318Q820 305 811 291Q802 276 799 261Q795 245 794 230Q793 215 795 200Q796 185 802 170Q807 155 819 141Q830 128 848 116Q866 105 887 97Q909 89 931 83Q954 76 976 71Q997 66 1018 61Q1039 56 1061 51Q1083 46 1107 44Q1130 41 1154 43Q1177 45 1198 52Q1219 59 1235 68Q1252 78 1265 88Q1278 98 1291 107Q1305 115 1322 122Q1339 128 1361 135Q1383 141 1407 150Q1431 159 1451 172Q1472 184 1485 200ZM1557 196Q1571 215 1572 235Q1573 255 1562 274Q1550 293 1531 310Q1512 326 1488 340Q1465 354 1438 365Q1411 375 1381 382Q1351 389 1320 391Q1289 393 1258 390Q1228 388 1201 382Q1175 377 1152 372Q1130 367 1109 365Q1089 363 1066 366Q1043 368 1015 372Q987 376 954 377Q922 379 889 375Q857 371 831 360Q805 350 788 335Q771 319 763 302Q755 285 752 267Q749 249 748 232Q747 215 748 198Q748 180 752 163Q756 146 767 129Q778 113 797 98Q815 84 839 74Q864 63 890 55Q917 47 943 41Q970 35 996 30Q1022 24 1048 20Q1075 16 1102 15Q1130 13 1157 17Q1184 21 1207 29Q1231 38 1249 49Q1267 61 1282 72Q1298 83 1314 92Q1330 101 1352 107Q1374 114 1402 121Q1430 128 1460 138Q1491 148 1516 163Q1542 178 1557 196ZM1631 193Q1647 215 1645 238Q1644 262 1628 283Q1612 305 1588 323Q1563 341 1534 356Q1505 371 1473 382Q1442 393 1409 401Q1376 408 1341 411Q1307 414 1274 412Q1241 410 1211 406Q1182 401 1156 397Q1130 393 1105 392Q1081 392 1054 395Q1026 398 993 402Q960 405 923 406Q886 407 851 401Q816 395 788 382Q760 368 744 350Q727 332 720 312Q713 292 710 273Q707 253 705 234Q703 215 701 196Q699 176 701 156Q703 136 712 116Q722 96 741 79Q761 62 788 48Q815 35 847 26Q878 17 910 10Q942 4 973 -1Q1004 -6 1036 -9Q1067 -12 1099 -12Q1130 -12 1160 -6Q1190 -1 1215 10Q1241 20 1261 32Q1282 45 1299 56Q1317 68 1337 77Q1357 85 1385 92Q1412 98 1447 105Q1482 113 1519 124Q1555 136 1586 154Q1616 171 1631 193ZM1706 190Q1722 215 1717 241Q1712 268 1691 291Q1669 315 1639 335Q1608 354 1574 370Q1540 385 1506 398Q1471 410 1435 418Q1399 427 1363 431Q1326 435 1291 435Q1255 435 1222 432Q1189 429 1160 426Q1130 423 1101 423Q1072 423 1040 426Q1008 429 971 432Q934 435 893 434Q852 433 815 425Q777 417 749 401Q721 385 704 364Q688 344 681 322Q674 300 671 278Q667 257 663 236Q658 215 653 193Q647 171 646 148Q644 125 652 102Q660 78 681 58Q702 37 733 22Q765 6 802 -4Q839 -14 876 -21Q914 -27 951 -31Q988 -34 1024 -36Q1060 -37 1095 -35Q1130 -33 1163 -26Q1195 -20 1223 -8Q1251 3 1273 16Q1296 29 1317 40Q1338 52 1363 60Q1388 68 1421 74Q1455 80 1497 88Q1539 96 1581 110Q1624 123 1658 144Q1691 164 1706 190ZM1780 186Q1794 215 1785 244Q1775 273 1748 299Q1721 325 1685 345Q1649 366 1611 382Q1573 399 1536 412Q1498 425 1461 436Q1424 446 1386 452Q1347 459 1309 461Q1271 462 1234 461Q1198 459 1164 458Q1130 456 1097 456Q1063 456 1027 458Q990 461 949 462Q908 464 864 461Q821 458 782 447Q743 436 714 418Q686 399 670 377Q654 354 646 330Q639 306 633 283Q627 260 619 238Q610 215 600 191Q590 166 585 139Q580 113 587 86Q594 59 617 35Q640 11 676 -6Q713 -24 756 -34Q800 -45 844 -50Q889 -55 931 -58Q974 -60 1014 -59Q1054 -59 1092 -56Q1130 -52 1165 -44Q1200 -36 1230 -25Q1260 -13 1285 -1Q1311 12 1336 23Q1361 33 1392 41Q1422 48 1462 54Q1503 60 1551 69Q1600 78 1648 94Q1696 110 1731 134Q1766 157 1780 186ZM1850 183Q1861 215 1846 247Q1832 279 1799 306Q1766 333 1725 355Q1684 376 1644 394Q1603 411 1565 426Q1526 441 1488 454Q1450 467 1411 476Q1371 485 1330 489Q1288 494 1248 494Q1207 494 1169 492Q1130 491 1092 490Q1054 490 1013 491Q973 491 928 491Q884 491 839 485Q793 480 753 467Q713 453 684 433Q655 412 639 388Q622 363 613 338Q603 313 594 289Q585 264 571 240Q557 215 542 188Q527 160 518 130Q509 100 516 69Q523 38 549 12Q576 -15 618 -34Q661 -53 712 -63Q763 -74 814 -77Q866 -81 914 -81Q961 -81 1005 -79Q1049 -77 1089 -73Q1130 -68 1167 -60Q1204 -52 1237 -42Q1270 -31 1299 -19Q1328 -7 1358 2Q1388 12 1425 19Q1461 26 1508 32Q1555 38 1610 49Q1664 60 1716 78Q1767 97 1803 124Q1839 151 1850 183Z"/></svg>
+  <div>
+    <p>On en parle ?</p>
+    <a class="bouton" href="https://www.linkedin.com/in/claude-chieruzzi-9824016">M'écrire sur LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+const suivre = document.querySelector('.suivre');
+suivre.hidden = false;
+suivre.addEventListener('click', e => {
+  const choix = e.target.closest('button');
+  if (!choix) return;
+  document.body.dataset.suivi = choix.dataset.vue;
+  for (const b of suivre.children) b.setAttribute('aria-pressed', b === choix);
+});
+</script>
 </body>
 </html>
