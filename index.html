@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Chieruzzi – Technicien d'exploitation</title>
+<meta name="description" content="CV de Claude Chieruzzi, technicien d'exploitation à Mimet (13105) : support N2/N3, mises en production, Linux, SQL, SIG et migration de données.">
+<meta property="og:title" content="Claude Chieruzzi – Technicien d'exploitation">
+<meta property="og:description" content="Support N2/N3, mises en production, Linux, SQL, SIG et migration de données.">
+<meta property="og:type" content="profile">
+<style>
+/* Couleurs prélevées sur la bannière */
+:root {
+  --fond: #0d1427; --pastille: #162a42; --trait: #2f5673;
+  --texte: #d5dfea; --doux: #9db0c3; --titre: #fff;
+  --cyan: #56ccf2; --orange: #f8a464;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fond); color: var(--texte); font: 17px/1.6 Inter, "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:hover { color: var(--titre); }
+a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
+
+/* Le bas de la bannière se fond dans la page */
+.banniere { display: block; width: 100%; max-width: 1584px; height: auto; margin: 0 auto; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent); }
+.page { max-width: 980px; margin: 0 auto; padding: 0 24px 64px; }
+
+/* La bannière porte déjà le nom : le titre texte ne s'affiche que sur petit écran et à l'impression */
+.identite { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+h1 { margin: 0; color: var(--titre); font-size: 2rem; line-height: 1.15; text-transform: uppercase; }
+.metier { margin: 8px 0 0; color: var(--cyan); font-weight: 600; line-height: 1.4; }
+.contact { display: flex; flex-wrap: wrap; gap: 6px 32px; margin: 20px 0 0; padding: 0; list-style: none; }
+
+h2 { margin: 48px 0 20px; color: var(--cyan); font-size: 1.35rem; line-height: 1.3; text-transform: uppercase; }
+.ico { flex: none; width: 1.25em; height: 1.25em; fill: none; stroke: var(--cyan); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+h2, .competences dt { display: flex; align-items: center; gap: 10px; }
+
+/* Parcours : points reliés, comme le schéma de la bannière */
+.poste { position: relative; display: grid; grid-template-columns: 185px 1fr; gap: 2px 24px; padding: 0 0 30px 30px; }
+.poste::before { content: ""; position: absolute; left: 5px; top: 14px; bottom: -14px; width: 1px; background: var(--trait); }
+.poste:last-child::before { display: none; }
+.poste::after { content: ""; position: absolute; left: 0; top: 8px; width: 11px; height: 11px; border-radius: 50%; background: var(--cyan); }
+.experience .poste:first-of-type::after { background: var(--orange); }
+.poste:last-child { padding-bottom: 0; }
+.dates { color: var(--doux); font-variant-numeric: tabular-nums; }
+h3 { margin: 0; color: var(--titre); font-size: 1.12rem; line-height: 1.5; }
+.lieu { margin: 0; color: var(--cyan); }
+.poste ul { max-width: 68ch; margin: 10px 0 0; padding-left: 18px; }
+.poste li { margin-bottom: 6px; }
+.poste li::marker { color: var(--cyan); }
+strong { color: var(--titre); font-weight: 600; }
+
+.competences { margin: 0; }
+.competences div { display: grid; grid-template-columns: 215px 1fr; gap: 6px 24px; align-items: center; margin-bottom: 14px; }
+.competences dt { color: var(--titre); font-weight: 600; }
+.competences dd { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.competences span { padding: 3px 14px; border: 1px solid var(--trait); border-radius: 99px; background: var(--pastille); }
+
+@media (max-width: 700px) {
+  .identite { position: static; width: auto; height: auto; overflow: visible; clip-path: none; padding-top: 20px; }
+  .contact { margin-top: 14px; }
+  .poste, .competences div { grid-template-columns: 1fr; }
+}
+@media print {
+  :root { --fond: #fff; --pastille: #fff; --trait: #9ab; --texte: #222; --doux: #555; --titre: #000; --cyan: #0b5f80; --orange: #b85410; }
+  body { font-size: 10pt; line-height: 1.35; }
+  .banniere { display: none; }
+  .identite { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+  .page { max-width: none; padding: 0; }
+  .contact { margin-top: 8px; }
+  h2 { margin: 14px 0 8px; break-after: avoid; }
+  .poste { padding-bottom: 10px; }
+  .poste li, .competences div { break-inside: avoid; }
+  .competences div { margin-bottom: 4px; }
+  .competences span { padding: 0 8px; }
+}
+</style>
+</head>
+<body>
+<img class="banniere" src="assets/banniere.jpg" alt="">
+
+<main class="page">
+  <header>
+    <div class="identite">
+      <h1>Claude Chieruzzi</h1>
+      <p class="metier">Technicien d'exploitation, SIG et données</p>
+    </div>
+    <ul class="contact">
+      <li>Mimet (13105), France</li>
+      <li><a href="https://www.linkedin.com/in/claude-chieruzzi-9824016">Profil LinkedIn</a></li>
+    </ul>
+  </header>
+
+  <section class="experience">
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></svg>Expérience professionnelle</h2>
+
+    <article class="poste">
+      <div class="dates">Depuis août 2018</div>
+      <div>
+        <h3>Technicien d'exploitation</h3>
+        <p class="lieu">VirtualExpo, Marseille</p>
+        <ul>
+          <li><strong>Incidents N2/N3 :</strong> diagnostic à partir des logs, de la base de données et du code source, puis résolution ou escalade argumentée aux équipes de développement.</li>
+          <li><strong>Mises en préproduction et en production :</strong> préparation des manifestes de livraison, exécution et suivi des scripts de déploiement sur serveurs Linux.</li>
+          <li><strong>Données et SQL :</strong> requêtes MySQL d'analyse et de contrôle, rédaction et exécution de scripts de correction.</li>
+          <li><strong>Exploitation Linux :</strong> interventions sur les serveurs (SSH, scripts shell) et suivi de la santé des applications.</li>
+          <li><strong>Coordination :</strong> interface entre le développement, le support client et l'infrastructure.</li>
+          <li><strong>Automatisation :</strong> utilisation quotidienne d'agents IA (Claude Code) pour accélérer et fiabiliser les tâches récurrentes.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="poste">
+      <div class="dates">Mai – août 2018</div>
+      <div>
+        <h3>Technicien support</h3>
+        <p class="lieu">Daltys, Gardanne</p>
+      </div>
+    </article>
+
+    <article class="poste">
+      <div class="dates">Août 2006 – avril 2018</div>
+      <div>
+        <h3>Responsable déploiement et technicien support SIG</h3>
+        <p class="lieu">G2C Informatique, Venelles</p>
+        <ul>
+          <li><strong>Déploiement :</strong> intégration et installation du logiciel SIG Cart@jour chez les clients, sur site et à distance.</li>
+          <li><strong>Migration de données :</strong> reprise des données clients avec Talend Open Studio et FME.</li>
+          <li><strong>Environnements :</strong> installation de bases SQL Server, Oracle et PostgreSQL, virtualisation, configuration des produits ESRI (ArcGIS Server, ArcEditor).</li>
+          <li><strong>Encadrement :</strong> responsabilité de l'équipe d'assistance aux utilisateurs.</li>
+          <li><strong>Relation client :</strong> analyse des besoins des collectivités et de la satisfaction des utilisateurs.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="poste">
+      <div class="dates">2004 – 2006</div>
+      <div>
+        <h3>Technicien maintenance informatique et réseaux</h3>
+        <p class="lieu">Orange Multimédia, Aix-en-Provence</p>
+      </div>
+    </article>
+
+    <article class="poste">
+      <div class="dates">2002</div>
+      <div>
+        <h3>Enseignant en mathématiques, physique et électronique</h3>
+        <p class="lieu">Acadomia, Aix-en-Provence</p>
+      </div>
+    </article>
+
+    <article class="poste">
+      <div class="dates">1999 et 2001</div>
+      <div>
+        <h3>Stages d'ingénieur et de développeur</h3>
+        <p class="lieu">CEA, Cadarache</p>
+        <ul>
+          <li>Développement en Java d'une application de modélisation économique de réacteurs (2001).</li>
+          <li>Mesures hyperfréquences sur un module d'antenne du tokamak Tore Supra (1999).</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section class="competence">
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1-5.4-3-5.4 3 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>Compétences</h2>
+    <dl class="competences">
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg>Exploitation</dt><dd><span>Incidents N2/N3</span> <span>Mises en production</span> <span>Déploiement applicatif</span></dd></div>
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></svg>Systèmes</dt><dd><span>Linux</span> <span>Unix</span> <span>Windows Server</span> <span>SSH</span> <span>Bash</span></dd></div>
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="3"/><path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Bases de données</dt><dd><span>MySQL</span> <span>PostgreSQL</span> <span>Oracle</span> <span>SQL Server</span></dd></div>
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s7-6.3 7-12a7 7 0 0 0-14 0c0 5.7 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>SIG</dt><dd><span>QGIS</span> <span>ESRI ArcGIS (Server, ArcEditor)</span></dd></div>
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h17M16 4l4 4-4 4M21 16H4M8 12l-4 4 4 4"/></svg>Migration de données</dt><dd><span>Talend Open Studio</span> <span>FME</span></dd></div>
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l9 5-9 5-9-5z"/><path d="M3 12l9 5 9-5M3 16.5l9 5 9-5"/></svg>Virtualisation</dt><dd><span>VMware</span> <span>Hyper-V</span> <span>VirtualBox</span></dd></div>
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg>Langages</dt><dd><span>SQL</span> <span>Java</span> <span>Python</span> <span>PHP</span> <span>HTML</span></dd></div>
+      <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg>Outils</dt><dd><span>GitLab</span> <span>Jira</span> <span>MediaWiki</span> <span>Claude Code</span></dd></div>
+    </dl>
+  </section>
+
+  <section class="formation">
+    <h2><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V17c3.5 2.7 8.5 2.7 12 0v-5.5M22 9v6"/></svg>Formation</h2>
+    <article class="poste">
+      <div class="dates">2000 – 2001</div>
+      <div>
+        <h3>DESS Compétences complémentaires en informatique</h3>
+        <p class="lieu">Université Aix-Marseille 3 Paul Cézanne, Aix-en-Provence</p>
+      </div>
+    </article>
+    <article class="poste">
+      <div class="dates">1996 – 1999</div>
+      <div>
+        <h3>Diplôme d'ingénieur en systèmes électroniques, option hyperfréquences</h3>
+        <p class="lieu">Polytech'Marseille</p>
+      </div>
+    </article>
+  </section>
+</main>
+</body>
+</html>
